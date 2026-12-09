@@ -36,8 +36,9 @@
     const last = localStorage.getItem('xmas-last-host');
     app.innerHTML = '';
     app.append(el('div', { class: 'landing' },
-      el('div', { class: 'big-emoji' }, '🎄'),
-      el('h1', null, '聖誕派對遊戲'),
+      el('div', { class: 'eyebrow' }, 'Merry Christmas · 2026'),
+      el('h1', { class: 'display' }, '聖誕派對'),
+      el('div', { class: 'ornament' }),
       el('p', { class: 'muted' }, '在大螢幕（電腦）上開啟派對，大家用手機掃 QR code 加入。'),
       el('button', { class: 'btn primary big', onclick: () => {
         const code = makeCode();
@@ -62,12 +63,13 @@
     const s = document.getElementById('snow');
     if (!s) return;
     for (let i = 0; i < 30; i++) {
-      const f = el('span', { class: 'flake' }, '❄');
+      const f = el('span', { class: 'flake' });
       f.style.left = Math.random() * 100 + 'vw';
       f.style.animationDuration = 8 + Math.random() * 12 + 's';
       f.style.animationDelay = -Math.random() * 20 + 's';
-      f.style.fontSize = 8 + Math.random() * 14 + 'px';
-      f.style.opacity = 0.3 + Math.random() * 0.5;
+      const sz = 2 + Math.random() * 4;
+      f.style.width = f.style.height = sz + 'px';
+      f.style.opacity = 0.15 + Math.random() * 0.45;
       s.append(f);
     }
   }
@@ -82,12 +84,14 @@
 
   function confetti(n) {
     const box = el('div', { class: 'confetti' });
-    const items = ['🎉', '✨', '🎁', '⭐', '❄️', '🎊'];
+    const colors = ['#d9b779', '#f3e3bf', '#b23a48', '#f6f1e7', '#8fb8a0'];
     for (let i = 0; i < (n || 40); i++) {
-      const c = el('span', null, items[i % items.length]);
+      const c = el('span');
       c.style.left = Math.random() * 100 + '%';
       c.style.animationDelay = Math.random() * 0.6 + 's';
-      c.style.fontSize = 18 + Math.random() * 24 + 'px';
+      c.style.background = colors[i % colors.length];
+      c.style.width = 6 + Math.random() * 6 + 'px';
+      c.style.height = 10 + Math.random() * 10 + 'px';
       box.append(c);
     }
     document.body.append(box);

@@ -72,7 +72,7 @@
       const s = party.s, g = s.game;
       const ts = party.teamScores();
       header.innerHTML = `
-        <div class="brand">🎄 聖誕派對 <span class="code">房號 ${h(code)}</span></div>
+        <div class="brand"><span class="script">Merry Christmas</span> 聖誕派對 <span class="code">房號 ${h(code)}</span></div>
         ${s.teamsFormed ? `<div class="teamscore"><span class="cat">${T.cat.emoji} ${T.cat.name} ${ts.cat}</span><span class="dog">${T.dog.emoji} ${T.dog.name} ${ts.dog}</span></div>` : ''}
         <div class="net ${status}">${{ ready: '🟢 連線正常', connecting: '🟡 連線中…', reconnecting: '🟠 重新連線中…' }[status] || status}${local ? '（本機測試模式）' : ''}</div>`;
       renderSide();
@@ -267,6 +267,9 @@
       if (g.stage === 'clue') {
         stage.innerHTML = `<div class="center">${head}${bar}<h2 class="pulse">💭 ${h(pl(g.giver).name)} 正在想提示…</h2><p class="muted">出題者的手機上會看到目標位置，要給一個讓隊友猜到位置的提示詞。</p></div>`;
         controls.append(btn('跳過（主持人口頭出題）', () => party.spSkipClue(), 'ghost'));
+      } else if (g.stage === 'guess') {
+        const n = Object.keys(g.guesses).length;
+        stage.innerHTML = `<div class="center">${head}<div class="clue">「${h(g.clue)}」</div>${bar}
           <p class="lead">${team.emoji} ${team.name} 在手機上猜位置（另一隊也可以猜，猜得準可以偷分！）</p><h2>已猜 ${n} / ${party.players.length - 1}</h2></div>`;
         controls.append(btn('🎯 揭曉答案', () => party.spReveal(), 'primary'));
       } else if (g.stage === 'reveal') {
