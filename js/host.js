@@ -24,7 +24,7 @@
         if (hello) delete lastSent[pid];
         party.setOnline(pid, on);
       },
-      onStatus: (s) => { status = s; render(); },
+      onStatus: (s) => { status = s; setTimeout(render, 0); },
     });
 
     let saveT = null, frame = null;
